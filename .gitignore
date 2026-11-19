@@ -13,5 +13,17 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Build output di tutti i moduli
+**/build/
+
+# APK e bundle generati
+*.apk
+*.aab
+
+# Keystore (sicurezza)
 *.jks
 *.keystore
+
+# File di output Gradle
+**/generated/
