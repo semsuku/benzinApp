@@ -52,7 +52,7 @@ fun ChartsScreen(
         FloatEntry(x = index.toFloat(), y = ref.pricePerLiter.toFloat())
     }
 
-    // Raggruppamento per mese per i grafici a colonne
+    // Raggruppamento per mese per i grafici a colonne (dal più recente in alto)
     val monthlyGroups = sortedByDate.groupBy { ref ->
         val cal = Calendar.getInstance().apply { timeInMillis = ref.dateMillis }
         cal.set(Calendar.DAY_OF_MONTH, 1)
@@ -61,7 +61,7 @@ fun ChartsScreen(
         cal.set(Calendar.SECOND, 0)
         cal.set(Calendar.MILLISECOND, 0)
         cal.timeInMillis
-    }.toSortedMap()
+    }.toSortedMap(compareByDescending { it })
 
     // 2. Spesa Totale Mensile
     val monthlyExpenseData = monthlyGroups.entries.map { (timeMillis, list) ->
