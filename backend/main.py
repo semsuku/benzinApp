@@ -26,7 +26,7 @@ logger = logging.getLogger("benzinapp-api")
 DB_PATH = os.getenv("DB_PATH", "/app/data/fuel.db")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 BACKEND_API_KEY = os.getenv("BACKEND_API_KEY", "benzinapp_secret_key_123")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -217,7 +217,7 @@ async def proxy_gemini_extract(
 
     # 3. Call Google Gemini REST API using httpx with model fallback
     models_to_try = [GEMINI_MODEL]
-    for fallback_m in ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.1-flash-lite"]:
+    for fallback_m in ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"]:
         if fallback_m not in models_to_try:
             models_to_try.append(fallback_m)
 
